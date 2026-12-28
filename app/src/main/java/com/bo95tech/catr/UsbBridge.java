@@ -136,7 +136,7 @@ public class UsbBridge {
             synchronized (lock) {
                 o.put("connected", connected);
                 o.put("baudRate", baudRate);
-                o.put("interfaceNumber", usbInterface != null ? usbInterface.getInterfaceNumber() : 0);
+                o.put("interfaceNumber", usbInterface != null ? usbInterface.getId() : 0);
                 o.put("interfaceClass", usbInterface != null ? usbInterface.getInterfaceClass() : 255);
                 JSONArray eps = new JSONArray();
                 if (usbInterface != null) {
@@ -461,7 +461,7 @@ public class UsbBridge {
                 ctl(c, 0x40, 3, div, 0x0000, null);
                 ctl(c, 0x40, 4, 0x0008, 0x0000, null);
             } else if (vid == 0x10C4) {
-                int ifNum = iface != null ? iface.getInterfaceNumber() : 0;
+                int ifNum = iface != null ? iface.getId() : 0;
                 ctl(c, 0x41, 0x00, 0x0001, ifNum, null);
             }
         } catch (Throwable t) {
